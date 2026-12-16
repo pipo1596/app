@@ -1,5 +1,5 @@
 <section class="ftco-section bg-light pb-3 pt-5 content w-100">
-        <div class="card uniform mx-auto mt-5 mb-5 w-5">
+        <div class="card uniform mx-auto mt-5 mb-5 h-75">
             <div class="card-body">
                 
                 <form>
@@ -50,9 +50,22 @@
                         </div>     
                     </div>
 
+                    <div class="row g-3 mt-3 mb-3 w-100">
+                        <div class="col-12">
+                            <h5>Flags</h5>
+                        </div>
+
+                        <div class="col-12">
+                            <input type="checkbox" class="form-check-input mb-2" (click)="web ? web = '' : web = 'Y'" [checked]="web"><span class="ms-2">Allow Web</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="restrict ? restrict = '' : restrict = 'Y'" [checked]="restrict"><span class="ms-2">Restricted</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="dynamic ? dynamic = '' : dynamic = 'Y'" [checked]="dynamic"><span class="ms-2">Dynamic Customer Add</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="distributor ? distributor = '' : distributor = 'Y'" [checked]="distributor"><span class="ms-2">Distributor UP</span><br>
+                        </div>
+                    </div>
+
                     <div class="row g-3">
                         <div class="col-md-12 mb-3">
-                            <button class="btn btn-primary rounded-0 mt-4 mb-1 ms-3" type="button" (click)="newUniform()"> 
+                            <button class="btn btn-primary rounded-0 mt-4 mb-1" type="button" (click)="newUniform()"> 
                                 Build My Uniform Program 
                             </button>
                         </div>             

@@ -23,8 +23,35 @@
                     </div>
 
                     <div class="row g-3" *ngIf="this.mode == 'name'">
-                        <div class="col-md-4">
+                        <div class="col-md-4 mb-3">
                             <input type="text" class="form-control" name="upName" [(ngModel)]="name">
+                        </div>
+                    </div>
+        
+                    <!-- Description -->
+                    <div class="row g-3">
+                        <div class="col-md-9 mb-2">
+                            <h6 *ngIf="mode ==  'name'"><small>Description: </small></h6>
+                        </div>
+                    </div>
+
+                    <div class="row g-3" *ngIf="this.mode == 'name'">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" name="updESC" [(ngModel)]="desc">
+                        </div>
+                    </div>
+
+                    <!-- Flags -->
+                    <div class="row g-3 mt-3 mb-3 w-100">
+                        <div class="col-12">
+                            <h5>Flags</h5>
+                        </div>
+
+                        <div class="col-12">
+                            <input type="checkbox" class="form-check-input mb-2" (click)="web ? web = '' : web = 'Y'" [checked]="web"><span class="ms-2">Allow Web</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="restrict ? restrict = '' : restrict = 'Y'" [checked]="restrict"><span class="ms-2">Restricted</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="dynamic ? dynamic = '' : dynamic = 'Y'" [checked]="dynamic"><span class="ms-2">Dynamic Customer Add</span><br>
+                            <input type="checkbox" class="form-check-input mb-2" (click)="distributor ? distributor = '' : distributor = 'Y'" [checked]="distributor"><span class="ms-2">Distributor UP</span><br>
                         </div>
                     </div>
 

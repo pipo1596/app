@@ -19,6 +19,12 @@ export class UniformComponent {
   programName: any = "";
   acno: any
 
+  // UP Flags
+  web = "";
+  restrict = "";
+  dynamic = "";
+  distributor = "";
+
   constructor(private http: HttpClient,
     private router: Router,
     private route: ActivatedRoute,
@@ -40,7 +46,11 @@ export class UniformComponent {
     let data = {
       mode: 'create',
       name: this.programName,
-      acno: this.acno
+      acno: this.acno,
+      web: this.web,
+      restrict: this.restrict,
+      dynamic: this.dynamic,
+      distributor: this.distributor
     }
 
     this.http.post(environment.apiurl + '/cgi/APPAPI?PMPGM=APPSRNH', data).subscribe(response => {

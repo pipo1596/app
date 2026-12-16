@@ -18,10 +18,17 @@ export class InfoComponent {
   titl = "";
   mode: any;
   name: any;
+  desc: any;
   effd: any;
   expd: any;
   upct: any;
   errors: any;
+
+  // UP Flags
+  web = "";
+  restrict = "";
+  dynamic = "";
+  distributor = "";
 
   constructor(
     private http: HttpClient,
@@ -55,11 +62,29 @@ export class InfoComponent {
       if(this.page.data?.info?.name){
         this.name = this.page.data?.info?.name
       }
+      if(this.page.data?.info?.desc){
+        this.desc = this.page.data?.info?.desc
+      }
       if(this.page.data?.info?.effd){
         this.effd = this.page.data?.info?.effd.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
       }
       if(this.page.data?.info?.expd){
         this.expd = this.page.data?.info?.expd.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.desc){
+        this.desc = this.page.data?.info?.desc
+      }
+      if(this.page.data?.info?.web){
+        this.web = this.page.data?.info?.web
+      }
+      if(this.page.data?.info?.rstr){
+        this.restrict = this.page.data?.info?.rstr
+      }
+      if(this.page.data?.info?.dyna){
+        this.dynamic = this.page.data?.info?.dyna
+      }
+      if(this.page.data?.info?.dstr){
+        this.distributor = this.page.data?.info?.dstr
       }
       if (this.page.data?.info?.upct) this.upct = this.page.data.info.upct;
       this.page.loading = false;
@@ -74,8 +99,13 @@ export class InfoComponent {
       mode: 'dash',
       nhno: this.page.rfno,
       name: this.name,
+      desc: this.desc,
       effd: this.effd?.replaceAll('-',''),
       expd: this.expd?.replaceAll('-',''),
+      web: this.web,
+      restrict: this.restrict,
+      dynamic: this.dynamic,
+      distributor: this.distributor,
       upct: this.upct
     }
 

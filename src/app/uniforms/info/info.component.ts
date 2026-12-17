@@ -165,6 +165,7 @@ export class InfoComponent {
       if (this.page.data?.upct) this.upct = this.page.data?.upct;
 
       if(this.page.data?.result == 'pass'){
+        this.layout.setProgram(this.page.rfno, (this.name ?? '').trim());
         this.router.navigate(['/uniforms/dashboard/' + this.page.data?.nhno]);
       } else {
         this.errors = this.page.data?.errors

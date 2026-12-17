@@ -17,12 +17,10 @@ export class LayoutService {
   setTitle(title: string) { if (title) this.titleSub.next(title); }
   setMenu(menu: string) { if (menu) this.menuSub.next(menu); }
 
-setProgram(nhno: string | null, pgName: string | null) {
-  if (!nhno || !pgName) return;
-  if (nhno !== this.nhnoSub.value) {
-    this.nhnoSub.next(nhno);
-    this.pgNameSub.next(pgName);
+  setProgram(nhno: string | null, pgName: string | null) {
+    if (!nhno || !pgName) return;
+    if (nhno !== this.nhnoSub.value) this.nhnoSub.next(nhno);
+    if (pgName !== this.pgNameSub.value) this.pgNameSub.next(pgName);
+    this.nhno = nhno;
   }
-  this.nhno = nhno;
-}
 }

@@ -24,6 +24,14 @@ export class UniformComponent {
   restrict = "";
   dynamic = "";
   distributor = "";
+  p1stdt = "";
+  p1endt: any;
+  p2stdt: any;
+  p2endt: any;
+  p3stdt: any;
+  p3endt: any;
+  p4stdt: any;
+  p4endt: any;
 
   constructor(private http: HttpClient,
     private router: Router,
@@ -50,7 +58,15 @@ export class UniformComponent {
       web: this.web,
       restrict: this.restrict,
       dynamic: this.dynamic,
-      distributor: this.distributor
+      distributor: this.distributor,
+      p1stdt: this.p1stdt?.replaceAll('-',''),
+      p1endt: this.p1endt?.replaceAll('-',''),
+      p2stdt: this.p2stdt?.replaceAll('-',''),
+      p2endt: this.p2endt?.replaceAll('-',''),
+      p3stdt: this.p3stdt?.replaceAll('-',''),
+      p3endt: this.p3endt?.replaceAll('-',''),
+      p4stdt: this.p4stdt?.replaceAll('-',''),
+      p4endt: this.p4endt?.replaceAll('-','')
     }
 
     this.http.post(environment.apiurl + '/cgi/APPAPI?PMPGM=APPSRNH', data).subscribe(response => {

@@ -29,6 +29,14 @@ export class InfoComponent {
   restrict = "";
   dynamic = "";
   distributor = "";
+  p1stdt = "";
+  p1endt: any;
+  p2stdt: any;
+  p2endt: any;
+  p3stdt: any;
+  p3endt: any;
+  p4stdt: any;
+  p4endt: any;
 
   constructor(
     private http: HttpClient,
@@ -71,6 +79,30 @@ export class InfoComponent {
       if(this.page.data?.info?.expd){
         this.expd = this.page.data?.info?.expd.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
       }
+      if(this.page.data?.info?.pb1strt){
+        this.p1stdt = this.page.data?.info?.pb1strt.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb1end){
+        this.p1endt = this.page.data?.info?.pb1end.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb2strt){
+        this.p2stdt = this.page.data?.info?.pb2strt.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb2end){
+        this.p2endt = this.page.data?.info?.pb2end.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb3strt){
+        this.p3stdt = this.page.data?.info?.pb3strt.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb3end){
+        this.p3endt = this.page.data?.info?.pb3end.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb4strt){
+        this.p4stdt = this.page.data?.info?.pb4strt.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
+      if(this.page.data?.info?.pb4end){
+        this.p4endt = this.page.data?.info?.pb4end.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3");
+      }
       if(this.page.data?.info?.desc){
         this.desc = this.page.data?.info?.desc
       }
@@ -106,6 +138,14 @@ export class InfoComponent {
       restrict: this.restrict,
       dynamic: this.dynamic,
       distributor: this.distributor,
+      p1stdt: this.p1stdt?.replaceAll('-',''),
+      p1endt: this.p1endt?.replaceAll('-',''),
+      p2stdt: this.p2stdt?.replaceAll('-',''),
+      p2endt: this.p2endt?.replaceAll('-',''),
+      p3stdt: this.p3stdt?.replaceAll('-',''),
+      p3endt: this.p3endt?.replaceAll('-',''),
+      p4stdt: this.p4stdt?.replaceAll('-',''),
+      p4endt: this.p4endt?.replaceAll('-',''),
       upct: this.upct
     }
 

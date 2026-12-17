@@ -1,5 +1,5 @@
 <section class="ftco-section bg-light pb-3 pt-5 content w-100">
-        <div class="card uniform mx-auto mt-5 mb-5 h-75">
+        <div class="card uniform mx-auto h-auto mt-5 mb-5">
             <div class="card-body">
                 
                 <form>
@@ -60,6 +60,56 @@
                             <input type="checkbox" class="form-check-input mb-2" (click)="restrict ? restrict = '' : restrict = 'Y'" [checked]="restrict"><span class="ms-2">Restricted</span><br>
                             <input type="checkbox" class="form-check-input mb-2" (click)="dynamic ? dynamic = '' : dynamic = 'Y'" [checked]="dynamic"><span class="ms-2">Dynamic Customer Add</span><br>
                             <input type="checkbox" class="form-check-input mb-2" (click)="distributor ? distributor = '' : distributor = 'Y'" [checked]="distributor"><span class="ms-2">Distributor UP</span><br>
+                        </div>
+                
+                        <div *ngIf="distributor">
+                            <!-- Pre Buy Period 1-->
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-2">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 1 Start Date</label>
+                                    <input type="date" class="form-control" name="p1start" [(ngModel)]="p1stdt">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 1 End Date</label>
+                                    <input type="date" class="form-control" name="p1end" [(ngModel)]="p1endt">
+                                </div>
+                            </div>
+
+                            <!-- Pre Buy Period 2-->
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-2">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 2 Start Date</label>
+                                    <input type="date" class="form-control" name="p2start" [(ngModel)]="p2stdt">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 2 End Date</label>
+                                    <input type="date" class="form-control" name="p2end" [(ngModel)]="p2endt">
+                                </div>
+                            </div>
+
+                            <!-- Pre Buy Period 3-->
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-2">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 3 Start Date</label>
+                                    <input type="date" class="form-control" name="p3start" [(ngModel)]="p3stdt">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 3 End Date</label>
+                                    <input type="date" class="form-control" name="p3end" [(ngModel)]="p3endt">
+                                </div>
+                            </div>
+
+                            <!-- Pre Buy Period 4-->
+                            <div class="row g-3">
+                                <div class="col-md-6 mb-2">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 4 Start Date</label>
+                                    <input type="date" class="form-control" name="p4start" [(ngModel)]="p4stdt">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="inputItem" class="form-label">Pre Buy Period 4 End Date</label>
+                                    <input type="date" class="form-control" name="p4end" [(ngModel)]="p4endt">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
